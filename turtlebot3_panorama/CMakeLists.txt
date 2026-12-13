@@ -48,7 +48,16 @@ set(dependencies
 
 add_executable(${PROJECT_NAME} src/panorama.cpp)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_link_libraries(${PROJECT_NAME}
+  cv_bridge::cv_bridge
+  ${geometry_msgs_TARGETS}
+  image_transport::image_transport
+  ${nav_msgs_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  tf2::tf2
+  tf2_geometry_msgs::tf2_geometry_msgs
+  ${turtlebot3_applications_msgs_TARGETS})
 
 target_include_directories(${PROJECT_NAME}
   PUBLIC
