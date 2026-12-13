@@ -27,16 +27,15 @@ include_directories(
 
 add_executable(follower src/follower.cpp)
 
-ament_target_dependencies(follower
-  rclcpp
-  std_msgs
-  geometry_msgs
-  nav_msgs
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
-  nav2_msgs
-)
+target_link_libraries(follower
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
+  ${nav2_msgs_TARGETS})
 
 ################################################################################
 # Install
